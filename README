@@ -1,0 +1,101 @@
+# 🏦 Secure Digital Banking Platform (Security-Driven BFF MVP)
+
+A security-first Backend-for-Frontend (BFF) architecture designed for fintech environments.
+
+This project focuses on authentication flows, token lifecycle security, and secure architectural patterns used in regulated financial systems.
+
+---
+
+## 🎯 Goals
+
+- Implement short-lived JWT access tokens (15 min)
+- Secure refresh token rotation
+- Prevent token replay attacks
+- Centralized authorization middleware
+- Threat modeling using STRIDE
+- Hardened HTTP security headers
+- Input validation at boundary (Zod)
+
+---
+
+## 🏗 Architecture Overview
+
+- Node.js (ESM)
+- Express
+- JWT (access + refresh with rotation)
+- In-memory refresh store (MVP)
+- Zod for env and request validation
+- Helmet for HTTP security headers
+- Structured logging (Pino)
+
+Pattern:
+Client → BFF → Services (future microservices)
+
+The BFF controls exposure and prevents direct access to internal services.
+
+---
+
+## 🔐 Authentication Design
+
+### Access Token
+- Short-lived (15 min)
+- Used for API calls
+- Signed with issuer and audience
+- Contains role and jti
+
+### Refresh Token
+- Long-lived (7 days)
+- Stored hashed (SHA-256)
+- Rotated on each refresh
+- Token version supported for global session invalidation
+
+This prevents:
+- Token replay attacks
+- Session fixation
+- Long-lived credential abuse
+
+---
+
+## 🛡 Security Controls
+
+- CSP via Helmet
+- HSTS enabled
+- CORS restricted
+- JWT issuer & audience validation
+- Token rotation
+- Refresh token hashing
+- Role-based access middleware
+- STRIDE threat model documented
+
+See `/docs/STRIDE-v0.1.md`
+
+---
+
+## 🧠 Architecture Decisions
+
+- Using BFF pattern to control backend exposure
+- JWT-based authentication with short-lived tokens
+- Centralized auth middleware
+- Input validation at boundary using Zod
+- Refresh token hashing to avoid storing secrets in plain text
+- Token rotation to mitigate replay attacks
+
+---
+
+## 🚀 Roadmap
+
+- [ ] Move refresh store to database
+- [ ] Add rate limiting on login endpoint
+- [ ] Implement account lockout strategy
+- [ ] Add audit logging
+- [ ] Add RBAC per route module
+- [ ] Add OpenAPI documentation
+- [ ] Add integration tests
+- [ ] Add CI security checks
+
+---
+
+## ⚠️ Disclaimer
+
+This is a learning MVP focused on security architecture patterns.
+Not production-ready.
